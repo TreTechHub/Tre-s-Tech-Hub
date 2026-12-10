@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRE'S TECH HUB — Engineering. Electronics. Innovation.</title>
+<meta name="description" content="Development boards, sensors and electronics components for students and makers in Malaysia.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chip" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="18" y="18" width="28" height="28" rx="5" fill="currentColor" fill-opacity=".12"/><path d="M26 10v8M38 10v8M26 46v8M38 46v8M10 26h8M10 38h8M46 26h8M46 38h8"/></g><circle cx="32" cy="32" r="4" fill="#f97316"/></symbol></svg>
+<a class="skip" href="#shop">Skip to products</a>
+<div class="announce">Malaysia-focused online technology store &middot; Delivery: <span id="deliveryInfo"></span></div>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="#home"><span class="logo-icon" aria-hidden="true"></span>TRE'S TECH HUB</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <form class="search" id="searchForm" role="search">
+      <label class="sr" for="q">Search products by name</label>
+      <input id="q" type="search" placeholder="Search products…" autocomplete="off" maxlength="60">
+    </form>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Open shopping cart">🛒 Cart <span class="badge" id="cartCount">0</span></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Engineering. Electronics. Innovation.</span>
+      <h1>Technology That Powers Your Next Idea.</h1>
+      <p class="lead">Explore development boards, sensors, electronics components and engineering essentials for your next project.</p>
+      <div class="actions"><a class="btn" href="#shop">Shop Now</a><a class="btn ghost" href="#categories">Explore Categories</a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><svg><use href="#chip"/></svg></div>
+  </div>
+</section>
+
+<section class="section alt" id="categories"><div class="wrap">
+  <h2>Shop by Category</h2>
+  <div class="cat-grid" id="catGrid"></div>
+</div></section>
+
+<section class="section" id="shop"><div class="wrap">
+  <h2>Featured Products</h2>
+  <p class="notice" id="sampleNotice" role="note"><b>Sample listing — price and availability to be confirmed.</b> Prices shown are editable sample prices, not confirmed supplier prices.</p>
+  <div class="toolbar">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <label class="sortl">Sort <select id="sort"><option value="">Default</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select></label>
+    <button class="btn ghost sm" id="reset" type="button">Reset filters</button>
+  </div>
+  <p class="count" id="resultCount" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+  <h2>Why Choose Us</h2>
+  <div class="why">
+    <div><h3>Engineering-focused selection</h3><p>Parts picked for real student and maker projects.</p></div>
+    <div><h3>Affordable essentials</h3><p>Technology basics aimed at student budgets.</p></div>
+    <div><h3>Convenient ordering</h3><p>Build a cart and send your order request via WhatsApp.</p></div>
+    <div><h3>Customer support</h3><p>Ask us about parts before you order.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="about"><div class="wrap narrow">
+  <h2>About Us</h2>
+  <p>TRE'S TECH HUB is a technology and engineering-focused online store serving Malaysia. We help engineering students, hobbyists, makers and robotics enthusiasts find development boards, sensors and electronics components for learning, prototyping and building.</p>
+</div></section>
+
+<section class="section alt"><div class="wrap narrow">
+  <h2>Updates</h2>
+  <p>Email updates are not active yet. Signup will be enabled once a genuine mailing service is configured.</p>
+  <div class="news"><label class="sr" for="nl">Email address</label><input id="nl" type="email" placeholder="Newsletter coming soon" disabled><button class="btn" type="button" disabled>Subscribe</button></div>
+</div></section>
+
+<section class="section" id="checkout" hidden><div class="wrap">
+  <h2>Checkout</h2>
+  <p class="notice"><b>Order request only.</b> Submitting opens WhatsApp with your order summary. Your order stays <b>pending confirmation</b> until the seller confirms availability, shipping and payment. Nothing is paid and no stock is reserved at this step.</p>
+  <div class="co-grid">
+    <form id="coForm" novalidate>
+      <div class="fields">
+        <label>Full name<input name="name" autocomplete="name" maxlength="80" required><small class="err"></small></label>
+        <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="012-345 6789" maxlength="20" required><small class="err"></small></label>
+        <label class="full">Email address<input name="email" type="email" autocomplete="email" maxlength="100" required><small class="err"></small></label>
+        <label class="full">Delivery address<textarea name="address" rows="2" autocomplete="street-address" maxlength="200" required></textarea><small class="err"></small></label>
+        <label>City<input name="city" autocomplete="address-level2" maxlength="60" required><small class="err"></small></label>
+        <label>State<select name="state" id="state" autocomplete="address-level1" required></select><small class="err"></small></label>
+        <label>Postcode<input name="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="5" required><small class="err"></small></label>
+        <label>Country<input value="Malaysia" readonly></label>
+        <label class="full">Order notes (optional)<textarea name="notes" rows="2" maxlength="300"></textarea><small class="err"></small></label>
+      </div>
+      <fieldset class="pay" disabled><legend>Payment</legend>
+        <label><input type="radio" disabled> Secure online payment — coming soon (not available yet)</label>
+        <p>Payment is arranged with the seller after they confirm your order. We never ask for card numbers here.</p>
+      </fieldset>
+      <button class="btn" id="submitBtn" type="submit">Send order request via WhatsApp</button>
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+    <aside class="summary" aria-label="Order summary"><h3>Order summary</h3><div id="orderSummary"></div></aside>
+  </div>
+</div></section>
+</main>
+
+<footer class="footer" id="contact"><div class="wrap fgrid">
+  <div><b class="logo">TRE'S TECH HUB</b><p>Engineering. Electronics. Innovation.</p></div>
+  <div><h3>Company</h3><ul><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+    <p>Email: <a id="emailLink" href="#"></a></p><p id="waLine"></p></div>
+  <div><h3>Policies</h3><ul id="policyLinks"></ul></div>
+  <div><h3>Follow</h3><ul id="socialLinks"></ul></div>
+</div><p class="copy">&copy; <span id="year"></span> TRE'S TECH HUB. All rights reserved.</p></footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-label="Shopping cart" hidden>
+  <div class="dh"><h2>Your Cart</h2><button class="x" id="cartClose" type="button" aria-label="Close cart">✕</button></div>
+  <ul class="lines" id="cartItems"></ul>
+  <div class="df"><p class="sub"><span>Subtotal</span><strong id="cartSub"></strong></p><small>Delivery fee is added at checkout.</small>
+    <button class="btn" id="toCheckout" type="button">Proceed to Checkout</button></div>
+</aside>
+
+<dialog id="policyDlg"><h2 id="policyTitle"></h2><p id="policyBody"></p><button class="btn" id="policyClose" type="button">Close</button></dialog>
+<noscript><p style="padding:20px;text-align:center">Please enable JavaScript to browse and order.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>
