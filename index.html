@@ -50,7 +50,7 @@
 
 <section class="section" id="shop"><div class="wrap">
   <h2>Featured Products</h2>
-  <p class="notice" id="sampleNotice" role="note"><b>Sample listing — price and availability to be confirmed.</b> Prices shown are editable sample prices, not confirmed supplier prices.</p>
+  <p class="notice" id="sampleNotice" role="note"><b>Sample listing — price and availability to be confirmed.</b> Prices shown are editable sample prices, not confirmed supplier prices. Product photos are for illustration only.</p>
   <div class="toolbar">
     <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
     <label class="sortl">Sort <select id="sort"><option value="">Default</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select></label>
@@ -96,6 +96,7 @@
       </fieldset>
       <button class="btn" id="submitBtn" type="submit">Send order request via WhatsApp</button>
       <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+      <button class="btn ghost sm" id="newOrder" type="button">Start new order (clear cart)</button>
     </form>
     <aside class="summary" aria-label="Order summary"><h3>Order summary</h3><div id="orderSummary"></div></aside>
   </div>
@@ -114,9 +115,10 @@
 <aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-label="Shopping cart" hidden>
   <div class="dh"><h2>Your Cart</h2><button class="x" id="cartClose" type="button" aria-label="Close cart">✕</button></div>
   <ul class="lines" id="cartItems"></ul>
-  <div class="df"><p class="sub"><span>Subtotal</span><strong id="cartSub"></strong></p><small>Delivery fee is added at checkout.</small>
+  <div class="df"><p class="sub"><span>Subtotal</span><strong id="cartSub"></strong></p><small>Delivery fee: to be confirmed.</small>
     <button class="btn" id="toCheckout" type="button">Proceed to Checkout</button>
-    <button class="btn ghost" id="continue" type="button">Continue Shopping</button></div>
+    <button class="btn ghost" id="continue" type="button">Continue Shopping</button>
+    <button class="link" id="clearCart" type="button">Clear cart</button></div>
 </aside>
 
 <dialog id="policyDlg"><h2 id="policyTitle"></h2><p id="policyBody"></p><button class="btn" id="policyClose" type="button">Close</button></dialog>

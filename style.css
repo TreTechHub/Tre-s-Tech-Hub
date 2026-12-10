@@ -158,3 +158,6 @@ h2{font-size:clamp(1.6rem,3.5vw,2.2rem);letter-spacing:-.01em}
 .footer .brand-logo{height:48px}
 .footer li span{color:#94a3b8}
 @media(max-width:860px){.brand-logo{height:36px}.hero{padding:44px 0}.hero-art{max-width:260px;margin:0}.section{padding:52px 0}}
+
+.drawer .link{text-align:center;padding:6px}
+#newOrder{margin-top:8px}

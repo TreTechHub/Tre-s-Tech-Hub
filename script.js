@@ -5,7 +5,7 @@ const CONFIG = {
   whatsappNumber: '60XXXXXXXXX',        // digits only with country code, no "+" (e.g. 60123456789)
   contactEmail: '',  // add your real email (footer shows "to be added" while empty)
   currency: 'RM',
-  deliveryFee: 8.00,                     // placeholder flat fee in RM
+  deliveryFee: null,                     // null = "To be confirmed"; set a number (RM) only once the fee is confirmed
   deliveryInfo: 'fees and times to be confirmed by the seller.',
   showSampleNotice: true,                // set false once prices/availability are confirmed
   checkoutMode: 'whatsapp',              // add future modes (e.g. 'gateway') in CHECKOUT below
@@ -25,7 +25,7 @@ const PRODUCTS = [
   { id: 'oled', name: '0.96-inch OLED Display', category: 'Displays & Accessories', tag: 'OLED', price: 16.00, image: 'assets/products/oled.jpg', status: 'tbc', confirmed: false, description: 'A compact display module for microcontroller-based projects.' },
   { id: 'bbkit', name: 'Breadboard and Jumper Wire Kit', category: 'Circuit Components', tag: 'KIT', price: 15.00, image: 'assets/products/bbkit.jpg', status: 'tbc', confirmed: false, description: 'A prototyping kit for assembling electronic circuits without soldering.' }
 ];
-const CATEGORIES = ['Development Boards', 'Sensors & Modules', 'Circuit Components', 'Displays & Accessories', 'Engineering Tools'];
+const CATEGORIES = ['Development Boards', 'Sensors & Modules', 'Circuit Components', 'Displays & Accessories', 'Engineering Tools'].filter(c => PRODUCTS.some(p => p.category === c));  // only categories with a product are shown
 const POLICY_TEXT = 'Placeholder — the store owner must add the full text here (edit POLICIES in script.js) before launch.';
 const POLICIES = { 'Shipping Policy': POLICY_TEXT, 'Returns Policy': POLICY_TEXT, 'Privacy Policy': POLICY_TEXT, 'Terms and Conditions': POLICY_TEXT };
 /* ================= END CONFIGURATION ================= */
@@ -39,6 +39,8 @@ function rm(n) { return CONFIG.currency + ' ' + n.toFixed(2); }
 function byId(id) { return PRODUCTS.find(p => p.id === id); }
 function clamp(q) { return Math.min(99, Math.max(1, parseInt(q, 10) || 1)); }
 function subtotal() { return cart.reduce((s, i) => s + byId(i.id).price * i.qty, 0); }
+function deliveryText() { return typeof CONFIG.deliveryFee === 'number' ? rm(CONFIG.deliveryFee) : 'To be confirmed'; }
+function totalText(sub) { return typeof CONFIG.deliveryFee === 'number' ? rm(sub + CONFIG.deliveryFee) : 'To be confirmed'; }
 function waReady() { return /^\d{9,15}$/.test(CONFIG.whatsappNumber); }
 
 let cart = loadCart();
@@ -100,8 +102,8 @@ function renderSummary() {
   $('#submitBtn').disabled = false;
   const sub = subtotal();
   box.innerHTML = cart.map(i => { const p = byId(i.id); return `<div class="sl"><span>${esc(p.name)}<br><small>${rm(p.price)} each × ${i.qty}</small></span><span>${rm(p.price * i.qty)}</span></div>`; }).join('') +
-    `<div class="sl"><span>Subtotal</span><span>${rm(sub)}</span></div><div class="sl"><span>Delivery (placeholder)</span><span>${rm(CONFIG.deliveryFee)}</span></div>
-<div class="sl t"><span>Total payable (to be confirmed)</span><span>${rm(sub + CONFIG.deliveryFee)}</span></div>`;
+    `<div class="sl"><span>Subtotal</span><span>${rm(sub)}</span></div><div class="sl"><span>Delivery fee</span><span>${deliveryText()}</span></div>
+<div class="sl t"><span>Total payable</span><span>${totalText(sub)}</span></div>`;
 }
 function openCart() { $('#cart').hidden = false; $('#overlay').hidden = false; $('#cartClose').focus(); }
 function closeCart() { $('#cart').hidden = true; $('#overlay').hidden = true; }
@@ -131,11 +133,11 @@ const CHECKOUT = {
       `Name: ${d.name}`, `Phone: ${d.phone}`, `Email: ${d.email}`,
       `Address: ${d.address}, ${d.postcode} ${d.city}, ${d.state}, Malaysia`, d.notes ? `Notes: ${d.notes}` : null, '', 'Items:',
       ...cart.map((i, n) => { const p = byId(i.id); return `${n + 1}. ${p.name} x${i.qty} @ ${rm(p.price)} = ${rm(p.price * i.qty)}`; }), '',
-      `Subtotal: ${rm(sub)}`, `Delivery (placeholder): ${rm(CONFIG.deliveryFee)}`, `Total (to be confirmed): ${rm(sub + CONFIG.deliveryFee)}`, '',
+      `Items subtotal: ${rm(sub)}`, `Delivery fee: ${deliveryText()}`, `Total payable: ${totalText(sub)} (after delivery fee is confirmed)`, '',
       'Please confirm availability, shipping and payment method.'].filter(x => x !== null).join('\n');
     window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    $('#coForm').reset(); cart = []; update();   // clear personal details and cart after handoff
-    setStatus('WhatsApp opened with your order request. Please press Send there. Your order is pending until the seller confirms availability, shipping and payment. Your cart and form have been cleared.');
+    $('#coForm').reset();   // clear personal details only; the cart is kept until the customer clears it
+    setStatus('WhatsApp opened with your order request. Please press Send there. Your order is pending until the seller confirms availability, shipping and payment. Your personal details were cleared from the form; your cart is kept until you clear it or start a new order.');
   }
   // gateway(d) { /* future: call your secure backend / hosted payment page. Never put secret keys here. */ }
 };
@@ -184,6 +186,7 @@ function init() {
   });
   $('#cartBtn').onclick = openCart; $('#cartClose').onclick = closeCart; $('#overlay').onclick = closeCart;
   $('#toCheckout').onclick = showCheckout;
+  $('#clearCart').onclick = clearCart; $('#newOrder').onclick = clearCart;
   $('#continue').onclick = () => { closeCart(); $('#shop').scrollIntoView(); };
   $('#policyClose').onclick = () => $('#policyDlg').close();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeMenu(); } });
@@ -193,6 +196,10 @@ function init() {
   $('#reset').onclick = () => { filter.q = ''; filter.cat = 'All'; filter.sort = ''; $('#q').value = ''; $('#sort').value = ''; renderProducts(); };
   $('#menuBtn').onclick = () => { const o = $('#nav').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); };
   $('#coForm').addEventListener('submit', onSubmit);
+}
+function clearCart() {
+  if (cart.length && !confirm('Clear all items from your cart?')) return;
+  cart = []; update(); setStatus('');
 }
 function closeMenu() { $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
 document.addEventListener('error', e => {   // broken logo -> text wordmark; missing product photo -> labelled placeholder
