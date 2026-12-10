@@ -3,27 +3,27 @@
 const CONFIG = {
   storeName: "TRE'S TECH HUB",
   whatsappNumber: '60XXXXXXXXX',        // digits only with country code, no "+" (e.g. 60123456789)
-  contactEmail: 'your-email@example.com',
+  contactEmail: '',  // add your real email (footer shows "to be added" while empty)
   currency: 'RM',
   deliveryFee: 8.00,                     // placeholder flat fee in RM
   deliveryInfo: 'fees and times to be confirmed by the seller.',
   showSampleNotice: true,                // set false once prices/availability are confirmed
   checkoutMode: 'whatsapp',              // add future modes (e.g. 'gateway') in CHECKOUT below
-  social: { Facebook: '#', Instagram: '#', TikTok: '#' }  // replace '#' with real URLs
+  social: { Facebook: '', Instagram: '', TikTok: '' }  // add real profile URLs; empty = "coming soon"
 };
-/* Product fields: price (RM), image (path like 'images/esp32.jpg', '' = CSS illustration),
+/* Product fields: price (RM), image (default assets/products/<id>.jpg; a missing file shows a "Photo coming soon" placeholder),
    status: 'tbc' | 'in-stock' | 'out-of-stock', confirmed: true once price is confirmed with supplier */
 const PRODUCTS = [
-  { id: 'esp32', name: 'ESP32 Development Board', category: 'Development Boards', tag: 'ESP32', price: 28.00, image: '', status: 'tbc', confirmed: false, description: 'A Wi-Fi and Bluetooth-enabled development board for IoT and embedded-system projects.' },
-  { id: 'uno', name: 'Arduino UNO Compatible Board', category: 'Development Boards', tag: 'UNO', price: 35.00, image: '', status: 'tbc', confirmed: false, description: 'A beginner-friendly microcontroller board for electronics learning and prototyping.' },
-  { id: 'nano', name: 'Arduino Nano Compatible Board', category: 'Development Boards', tag: 'NANO', price: 22.00, image: '', status: 'tbc', confirmed: false, description: 'A compact development board for small electronics projects.' },
-  { id: 'hcsr04', name: 'HC-SR04 Ultrasonic Sensor', category: 'Sensors & Modules', tag: 'HC-SR04', price: 6.50, image: '', status: 'tbc', confirmed: false, description: 'An ultrasonic distance-measurement module for robotics and automation projects.' },
-  { id: 'dht22', name: 'DHT22 Temperature and Humidity Sensor', category: 'Sensors & Modules', tag: 'DHT22', price: 18.00, image: '', status: 'tbc', confirmed: false, description: 'A sensor module for temperature and humidity monitoring.' },
-  { id: 'pir', name: 'PIR Motion Sensor', category: 'Sensors & Modules', tag: 'PIR', price: 7.00, image: '', status: 'tbc', confirmed: false, description: 'A passive infrared sensor for motion-detection applications.' },
-  { id: 'rc522', name: 'RC522 RFID Module', category: 'Sensors & Modules', tag: 'RC522', price: 12.00, image: '', status: 'tbc', confirmed: false, description: 'An RFID reader module for access-control and identification prototypes.' },
-  { id: 'mpu6050', name: 'MPU6050 Gyroscope and Accelerometer', category: 'Sensors & Modules', tag: 'MPU6050', price: 14.00, image: '', status: 'tbc', confirmed: false, description: 'A six-axis motion-sensing module for motion and orientation projects.' },
-  { id: 'oled', name: '0.96-inch OLED Display', category: 'Displays & Accessories', tag: 'OLED', price: 16.00, image: '', status: 'tbc', confirmed: false, description: 'A compact display module for microcontroller-based projects.' },
-  { id: 'bbkit', name: 'Breadboard and Jumper Wire Kit', category: 'Circuit Components', tag: 'KIT', price: 15.00, image: '', status: 'tbc', confirmed: false, description: 'A prototyping kit for assembling electronic circuits without soldering.' }
+  { id: 'esp32', name: 'ESP32 Development Board', category: 'Development Boards', tag: 'ESP32', price: 28.00, image: 'assets/products/esp32.jpg', status: 'tbc', confirmed: false, description: 'A Wi-Fi and Bluetooth-enabled development board for IoT and embedded-system projects.' },
+  { id: 'uno', name: 'Arduino UNO Compatible Board', category: 'Development Boards', tag: 'UNO', price: 35.00, image: 'assets/products/uno.jpg', status: 'tbc', confirmed: false, description: 'A beginner-friendly microcontroller board for electronics learning and prototyping.' },
+  { id: 'nano', name: 'Arduino Nano Compatible Board', category: 'Development Boards', tag: 'NANO', price: 22.00, image: 'assets/products/nano.jpg', status: 'tbc', confirmed: false, description: 'A compact development board for small electronics projects.' },
+  { id: 'hcsr04', name: 'HC-SR04 Ultrasonic Sensor', category: 'Sensors & Modules', tag: 'HC-SR04', price: 6.50, image: 'assets/products/hcsr04.jpg', status: 'tbc', confirmed: false, description: 'An ultrasonic distance-measurement module for robotics and automation projects.' },
+  { id: 'dht22', name: 'DHT22 Temperature and Humidity Sensor', category: 'Sensors & Modules', tag: 'DHT22', price: 18.00, image: 'assets/products/dht22.jpg', status: 'tbc', confirmed: false, description: 'A sensor module for temperature and humidity monitoring.' },
+  { id: 'pir', name: 'PIR Motion Sensor', category: 'Sensors & Modules', tag: 'PIR', price: 7.00, image: 'assets/products/pir.jpg', status: 'tbc', confirmed: false, description: 'A passive infrared sensor for motion-detection applications.' },
+  { id: 'rc522', name: 'RC522 RFID Module', category: 'Sensors & Modules', tag: 'RC522', price: 12.00, image: 'assets/products/rc522.jpg', status: 'tbc', confirmed: false, description: 'An RFID reader module for access-control and identification prototypes.' },
+  { id: 'mpu6050', name: 'MPU6050 Gyroscope and Accelerometer', category: 'Sensors & Modules', tag: 'MPU6050', price: 14.00, image: 'assets/products/mpu6050.jpg', status: 'tbc', confirmed: false, description: 'A six-axis motion-sensing module for motion and orientation projects.' },
+  { id: 'oled', name: '0.96-inch OLED Display', category: 'Displays & Accessories', tag: 'OLED', price: 16.00, image: 'assets/products/oled.jpg', status: 'tbc', confirmed: false, description: 'A compact display module for microcontroller-based projects.' },
+  { id: 'bbkit', name: 'Breadboard and Jumper Wire Kit', category: 'Circuit Components', tag: 'KIT', price: 15.00, image: 'assets/products/bbkit.jpg', status: 'tbc', confirmed: false, description: 'A prototyping kit for assembling electronic circuits without soldering.' }
 ];
 const CATEGORIES = ['Development Boards', 'Sensors & Modules', 'Circuit Components', 'Displays & Accessories', 'Engineering Tools'];
 const POLICY_TEXT = 'Placeholder — the store owner must add the full text here (edit POLICIES in script.js) before launch.';
@@ -54,16 +54,16 @@ function saveCart() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } c
 
 /* ---------- Products ---------- */
 function productCard(p) {
-  const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : `<svg aria-hidden="true"><use href="#chip"/></svg><b>${esc(p.tag || '')}</b>`;
+  const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" data-ph="1">` : '<span class="ph">Photo coming soon</span>';
   return `<article class="card"><div class="pimg">${img}</div><div class="pbody"><span class="cat">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
 <div class="meta"><strong>${rm(p.price)}</strong><small>${p.confirmed ? '' : 'Sample price'}</small></div><span class="stat">${STATUS[p.status] || STATUS.tbc}</span>
-<button class="btn" type="button" data-add="${esc(p.id)}"${p.status === 'out-of-stock' ? ' disabled' : ''}>Add to cart</button></div></article>`;
+<div class="acts"><button class="btn" type="button" data-add="${esc(p.id)}"${p.status === 'out-of-stock' ? ' disabled' : ''}>Add to cart</button><button class="btn ghost" type="button" data-detail="${esc(p.id)}">Details</button></div></div></article>`;
 }
 function renderProducts() {
   const q = filter.q.toLowerCase();
   const list = PRODUCTS.filter(p => (filter.cat === 'All' || p.category === filter.cat) && p.name.toLowerCase().includes(q));
   if (filter.sort) list.sort((a, b) => filter.sort === 'asc' ? a.price - b.price : b.price - a.price);
-  $('#grid').innerHTML = list.map(productCard).join('') || '<p class="empty">No products match your search.</p>';
+  $('#grid').innerHTML = list.map(productCard).join('') || '<p class="empty">No products found. Try another search or category, or reset the filters.</p>';
   $('#resultCount').textContent = `${list.length} product${list.length === 1 ? '' : 's'} shown`;
   document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === filter.cat));
 }
@@ -99,7 +99,7 @@ function renderSummary() {
   if (!cart.length) { box.innerHTML = '<p class="empty">Your cart is empty.</p>'; $('#submitBtn').disabled = true; return; }
   $('#submitBtn').disabled = false;
   const sub = subtotal();
-  box.innerHTML = cart.map(i => { const p = byId(i.id); return `<div class="sl"><span>${esc(p.name)} × ${i.qty}</span><span>${rm(p.price * i.qty)}</span></div>`; }).join('') +
+  box.innerHTML = cart.map(i => { const p = byId(i.id); return `<div class="sl"><span>${esc(p.name)}<br><small>${rm(p.price)} each × ${i.qty}</small></span><span>${rm(p.price * i.qty)}</span></div>`; }).join('') +
     `<div class="sl"><span>Subtotal</span><span>${rm(sub)}</span></div><div class="sl"><span>Delivery (placeholder)</span><span>${rm(CONFIG.deliveryFee)}</span></div>
 <div class="sl t"><span>Total payable (to be confirmed)</span><span>${rm(sub + CONFIG.deliveryFee)}</span></div>`;
 }
@@ -127,10 +127,10 @@ const CHECKOUT = {
   whatsapp(d) {
     if (!waReady()) return setStatus('The store WhatsApp number is not configured yet (CONFIG.whatsappNumber in script.js).', true);
     const sub = subtotal();
-    const msg = [`*ORDER REQUEST — ${CONFIG.storeName}*`, '(Pending confirmation. Not paid. Stock not reserved.)', '',
+    const msg = [`*ORDER REQUEST — ${CONFIG.storeName}*`, 'STATUS: PENDING CONFIRMATION (not paid, stock not reserved)', '',
       `Name: ${d.name}`, `Phone: ${d.phone}`, `Email: ${d.email}`,
       `Address: ${d.address}, ${d.postcode} ${d.city}, ${d.state}, Malaysia`, d.notes ? `Notes: ${d.notes}` : null, '', 'Items:',
-      ...cart.map((i, n) => { const p = byId(i.id); return `${n + 1}. ${p.name} x${i.qty} — ${rm(p.price * i.qty)}`; }), '',
+      ...cart.map((i, n) => { const p = byId(i.id); return `${n + 1}. ${p.name} x${i.qty} @ ${rm(p.price)} = ${rm(p.price * i.qty)}`; }), '',
       `Subtotal: ${rm(sub)}`, `Delivery (placeholder): ${rm(CONFIG.deliveryFee)}`, `Total (to be confirmed): ${rm(sub + CONFIG.deliveryFee)}`, '',
       'Please confirm availability, shipping and payment method.'].filter(x => x !== null).join('\n');
     window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
@@ -155,18 +155,19 @@ function onSubmit(e) {
 }
 
 /* ---------- Init ---------- */
-function openPolicy(title) { $('#policyTitle').textContent = title; $('#policyBody').textContent = POLICIES[title]; $('#policyDlg').showModal(); }
+function openInfo(title, body) { $('#policyTitle').textContent = title; $('#policyBody').textContent = body; $('#policyDlg').showModal(); }
+function openPolicy(title) { openInfo(title, POLICIES[title]); }
 function init() {
   $('#deliveryInfo').textContent = CONFIG.deliveryInfo;
   $('#sampleNotice').hidden = !CONFIG.showSampleNotice;
   $('#year').textContent = new Date().getFullYear();
   $('#state').innerHTML = '<option value="">Select state</option>' + STATES.map(s => `<option>${esc(s)}</option>`).join('');
-  $('#catGrid').innerHTML = CATEGORIES.map(c => `<button type="button" class="cat-card" data-cat="${esc(c)}"><svg aria-hidden="true"><use href="#chip"/></svg><b>${esc(c)}</b></button>`).join('');
+  $('#catGrid').innerHTML = CATEGORIES.map((c, n) => `<button type="button" class="cat-card" data-cat="${esc(c)}"><span class="n">0${n + 1}</span><b>${esc(c)}</b><small>Browse →</small></button>`).join('');
   $('#chips').innerHTML = ['All', ...CATEGORIES].map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('');
-  const em = $('#emailLink'); em.textContent = CONFIG.contactEmail; em.href = 'mailto:' + encodeURI(CONFIG.contactEmail);
+  $('#emailLine').innerHTML = CONFIG.contactEmail ? `Email: <a href="mailto:${encodeURI(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>` : 'Email: to be added';
   $('#waLine').innerHTML = waReady() ? `WhatsApp: <a href="https://wa.me/${CONFIG.whatsappNumber}" target="_blank" rel="noopener">Chat with us</a>` : 'WhatsApp: to be added';
   $('#policyLinks').innerHTML = Object.keys(POLICIES).map(t => `<li><button class="link" type="button" data-policy="${esc(t)}">${esc(t)}</button></li>`).join('');
-  $('#socialLinks').innerHTML = Object.entries(CONFIG.social).map(([n, u]) => `<li><a href="${esc(u)}"${u === '#' ? '' : ' target="_blank" rel="noopener"'}>${esc(n)}</a></li>`).join('');
+  $('#socialLinks').innerHTML = Object.entries(CONFIG.social).map(([n, u]) => u ? `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>` : `<li><span>${esc(n)} (coming soon)</span></li>`).join('');
   renderProducts(); renderCart();
 
   document.addEventListener('click', e => {
@@ -177,11 +178,13 @@ function init() {
     else if (d.dec) changeQty(d.dec, -1);
     else if (d.rm) removeItem(d.rm);
     else if (d.policy) openPolicy(d.policy);
+    else if (d.detail) { const p = byId(d.detail); openInfo(p.name, `${p.description} Category: ${p.category}. Price: ${rm(p.price)} (${p.confirmed ? 'confirmed' : 'sample price, to be confirmed'}). ${STATUS[p.status] || STATUS.tbc}.`); }
     else if (d.cat) { filter.cat = d.cat; renderProducts(); if (t.classList.contains('cat-card')) $('#shop').scrollIntoView(); }
     if (t.closest('#nav')) closeMenu();
   });
   $('#cartBtn').onclick = openCart; $('#cartClose').onclick = closeCart; $('#overlay').onclick = closeCart;
   $('#toCheckout').onclick = showCheckout;
+  $('#continue').onclick = () => { closeCart(); $('#shop').scrollIntoView(); };
   $('#policyClose').onclick = () => $('#policyDlg').close();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeMenu(); } });
   $('#q').addEventListener('input', e => { filter.q = e.target.value.trim(); renderProducts(); });
@@ -192,4 +195,13 @@ function init() {
   $('#coForm').addEventListener('submit', onSubmit);
 }
 function closeMenu() { $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
+document.addEventListener('error', e => {   // broken logo -> text wordmark; missing product photo -> labelled placeholder
+  const i = e.target; if (!i || i.tagName !== 'IMG') return;
+  const s = document.createElement('span');
+  if (i.classList.contains('brand-logo')) { s.className = 'wordmark'; s.textContent = "TRE'S TECH HUB"; }
+  else if (i.dataset.ph) { s.className = 'ph'; s.textContent = 'Photo coming soon'; }
+  else return;
+  i.replaceWith(s);
+}, true);
 init();
+document.querySelectorAll('img.brand-logo').forEach(i => { if (i.complete && !i.naturalWidth) i.dispatchEvent(new Event('error')); });
